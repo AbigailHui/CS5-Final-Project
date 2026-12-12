@@ -62,13 +62,14 @@ class Game:
         self.assets.load_sprite("fortytwo_embarrassed", "fortytwo_embarrassed.png")
         """
 
+        self.assets.load_elem("asteroid", "asteroid.png")
+
         self.assets.load_elem("slug", "slug.png")
         self.assets.load_elem("puddle", "puddle.png")
         self.assets.load_elem("fire", "fire.png")
         self.assets.load_elem("cloud", "cloud.png")
         self.assets.load_elem("gem", "gem.png")
         self.assets.load_elem("butterfly", "butterfly.png")
-
 
         self.assets.load_elem("planet_green", "planet_green.png")
         self.assets.load_elem("planet_blue", "planet_blue.png")
@@ -182,6 +183,7 @@ class Game:
     def checkmovement(self):
         self.player.update(self.dt)
         self.camera.update(self.player)
+        self.world.update(self.dt)
 
     def checkcollisions(self):
         for star in self.world.stars:
@@ -195,6 +197,10 @@ class Game:
             if creature.lost == True:
                 if self.player.check_collisions(creature):
                     self.player.bump(creature)
+        for asteroid in self.world.asteroids:
+            if self.player.check_collisions(asteroid):
+                self.player.bump(asteroid)
+                asteroid.bump(self.player)
 
     def checkclick(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:

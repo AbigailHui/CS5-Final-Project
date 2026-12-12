@@ -2,6 +2,7 @@ import pygame
 import random
 import math
 from world.star import Star
+from world.asteroid import Asteroid
 from world.background import Background
 from world.creature import Creature
 from world.planet import Planet
@@ -34,6 +35,8 @@ class World:
                         ]
         self.stars = []
         self.generate_stars(30, assets.get_elem("star"))
+        self.asteroids = []
+        self.generate_asteroids(30, assets.get_elem("asteroid"))
         self.backgrounds = [
             Background([assets.get_background("distant")], 0.5),
             Background([assets.get_background("middle")], 0.8),
@@ -44,6 +47,13 @@ class World:
         for i in range(0, num):
             x, y = self.generate_starposition(image, self.stars)
             self.stars.append(Star(x, y, image))
+
+    def generate_asteroids(self, num, image):
+        for i in range(0, num):
+            x, y = random.randint(0, self.width), random.randint(0, self.height)
+            speed = random.randint(200, 700)
+            angle = random.randint(0, 360)
+            self.asteroids.append(Asteroid(x, y, speed, angle, image))
 
     def generate_starposition(self, img, existing_stars):
         while True:
@@ -59,6 +69,11 @@ class World:
                         break
             if valid:
                 return x, y
+
+    def update(self, dt):
+        for asteroid in self.asteroids:
+            asteroid.update(dt)
+            asteroid.bounce(self.width, self.height)
 
     def click(self, pos, player):
         for creature in self.creatures:
@@ -81,7 +96,7 @@ class World:
         camera_rect = pygame.Rect(camera.x, camera.y, screen.get_width(), screen.get_height())
         for background in self.backgrounds:
             background.draw(screen, camera)
-        for list in [self.creatures, self.planets, self.stars]:
+        for list in [self.creatures, self.planets, self.stars, self.asteroids]:
             for elem in list:
                 if camera_rect.colliderect(elem.rect):
                     elem.draw(screen, camera)
