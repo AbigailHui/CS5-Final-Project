@@ -6,14 +6,8 @@ class Star:
         self.y = y
 
         self.img = img
-        self.rect = img.get_rect(topleft=(x, y))
+        self.rect = img.get_rect(center=(self.x, self.y))
         self.active = True
-
-    def update(self, player):
-        if self.active:
-            if self.rect.colliderect(player.rect):
-                self.active = False
-                return True
     
     def draw(self, screen, camera):
         if self.active:

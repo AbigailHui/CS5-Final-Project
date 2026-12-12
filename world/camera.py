@@ -19,3 +19,11 @@ class Camera:
 
     def apply(self, world_position):
         return (world_position[0] - self.x, world_position[1] - self.y)
+
+    def screen_to_world(self, position):
+        mouse_x, mouse_y = position
+
+        world_x = mouse_x + self.x
+        world_y = mouse_y + self.y
+
+        return world_x, world_y
